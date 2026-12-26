@@ -40,7 +40,7 @@ export class BaseWaterService extends BaseClientWaterService {
     public async getDolphinCoordinate(
         dolphinCoordinateId: number
     ): Promise<ResultItem<Data.DolphinCoordinate>> {
-        var result = await this.contractGetDolphinCoordinate(
+        const result = await this.contractGetDolphinCoordinate(
             dolphinCoordinateId
         );
         return {
@@ -53,7 +53,7 @@ export class BaseWaterService extends BaseClientWaterService {
     public async addDolphinCoordinate(
         dolphinCoordinate: Data.DolphinCoordinate
     ): Promise<ResultItem<Data.DolphinCoordinate>> {
-        var result = await this.contractAddDolphinCoordinate(
+        const result = await this.contractAddDolphinCoordinate(
             this.dolphinCoordinateMapperToContract.mapRecord(dolphinCoordinate)
         );
         return {
@@ -67,7 +67,7 @@ export class BaseWaterService extends BaseClientWaterService {
         dolphinCoordinateId: number,
         dolphinCoordinatePut: Data.DolphinCoordinatePut
     ): Promise<ResultItem<Data.DolphinCoordinate>> {
-        var result = await this.contractReplaceDolphinCoordinate(
+        const result = await this.contractReplaceDolphinCoordinate(
             dolphinCoordinateId,
             this.dolphinCoordinatePutMapperToContract.mapRecord(dolphinCoordinatePut)
         );
@@ -81,7 +81,7 @@ export class BaseWaterService extends BaseClientWaterService {
     public async deleteDolphinCoordinate(
         dolphinCoordinateId: number
     ): Promise<Result> {
-        var result = await this.contractDeleteDolphinCoordinate(
+        const result = await this.contractDeleteDolphinCoordinate(
             dolphinCoordinateId
         );
         return result;
@@ -90,7 +90,7 @@ export class BaseWaterService extends BaseClientWaterService {
     public async getHurricaneCoordinate(
         hurricaneCoordinateId: number
     ): Promise<ResultItem<Data.HurricaneCoordinate>> {
-        var result = await this.contractGetHurricaneCoordinate(
+        const result = await this.contractGetHurricaneCoordinate(
             hurricaneCoordinateId
         );
         return {
@@ -103,7 +103,7 @@ export class BaseWaterService extends BaseClientWaterService {
     public async addHurricaneCoordinate(
         hurricaneCoordinate: Data.HurricaneCoordinate
     ): Promise<ResultItem<Data.HurricaneCoordinate>> {
-        var result = await this.contractAddHurricaneCoordinate(
+        const result = await this.contractAddHurricaneCoordinate(
             this.hurricaneCoordinateMapperToContract.mapRecord(hurricaneCoordinate)
         );
         return {
@@ -117,7 +117,7 @@ export class BaseWaterService extends BaseClientWaterService {
         hurricaneCoordinateId: number,
         hurricaneCoordinatePut: Data.HurricaneCoordinatePut
     ): Promise<ResultItem<Data.HurricaneCoordinate>> {
-        var result = await this.contractReplaceHurricaneCoordinate(
+        const result = await this.contractReplaceHurricaneCoordinate(
             hurricaneCoordinateId,
             this.hurricaneCoordinatePutMapperToContract.mapRecord(hurricaneCoordinatePut)
         );
@@ -131,7 +131,7 @@ export class BaseWaterService extends BaseClientWaterService {
     public async deleteHurricaneCoordinate(
         hurricaneCoordinateId: number
     ): Promise<Result> {
-        var result = await this.contractDeleteHurricaneCoordinate(
+        const result = await this.contractDeleteHurricaneCoordinate(
             hurricaneCoordinateId
         );
         return result;

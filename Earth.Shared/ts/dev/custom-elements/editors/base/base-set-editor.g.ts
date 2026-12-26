@@ -115,7 +115,7 @@ export abstract class BaseSetEditor extends ObservableDisconnectedMixin(LitEleme
     parentDataFieldName!: string;
 
     render(): TemplateResult {
-        var main = this.renderMain();
+        const main = this.renderMain();
 
         if (this.indentation !== 1) {
             return main;
@@ -142,17 +142,17 @@ export abstract class BaseSetEditor extends ObservableDisconnectedMixin(LitEleme
     }
 
     renderInputValue(inputValue: DataInputValue, index: number): TemplateResult {
-        var parentIsArray = this.parentInputValue && this.parentInputValue.modifier === DataInputModifier.Array;
-        var parentIsDictionary = this.parentInputValue && this.parentInputValue.modifier === DataInputModifier.Dictionary;
-        var isArray = inputValue.modifier === DataInputModifier.Array;
-        var isDictionary = inputValue.modifier === DataInputModifier.Dictionary;
+        const parentIsArray = this.parentInputValue?.modifier === DataInputModifier.Array;
+        const parentIsDictionary = this.parentInputValue?.modifier === DataInputModifier.Dictionary;
+        const isArray = inputValue.modifier === DataInputModifier.Array;
+        const isDictionary = inputValue.modifier === DataInputModifier.Dictionary;
 
-        var title = inputValue.dataFieldName;
+        let title = inputValue.dataFieldName;
         
         if (parentIsArray) {
             title = `[${index}]`;
         } else if (parentIsDictionary) {
-            var entryWrapper = inputValue.value as IDictionaryEntryWrapper;
+            const entryWrapper = inputValue.value as IDictionaryEntryWrapper;
             title = `[${entryWrapper.key}]`;
         }
 
@@ -160,27 +160,27 @@ export abstract class BaseSetEditor extends ObservableDisconnectedMixin(LitEleme
             || (inputValue.modifier === DataInputModifier.Array && inputValue.dataInputType !== DataInputType.InputUint8Array)
             || (inputValue.modifier === DataInputModifier.Dictionary)) {
 
-            var isSingleRecord = inputValue.dataInputType === DataInputType.InputDataRecord
+            const isSingleRecord = inputValue.dataInputType === DataInputType.InputDataRecord
                 && !isArray;
-            var showPasteButton = inputValue.allowCopyPaste && (isSingleRecord || isArray || isDictionary);
-            var showCopyButton = showPasteButton && inputValue.value;
-            var showAddButton = isArray || isDictionary;
-            var showDeleteButton = isSingleRecord && (
+            const showPasteButton = inputValue.allowCopyPaste && (isSingleRecord || isArray || isDictionary);
+            const showCopyButton = showPasteButton && inputValue.value;
+            const showAddButton = isArray || isDictionary;
+            const showDeleteButton = isSingleRecord && (
                 (!inputValue.isRequired && inputValue.value)
                 || parentIsArray
                 || parentIsDictionary
             );
 
-            var expanded = (inputValue.value && inputValue.nestedData);
-            var valueDesc = "";
-            var arrayLength = 0;
+            const expanded = (inputValue.value && inputValue.nestedData);
+            let valueDesc = "";
+            let arrayLength = 0;
 
             if (inputValue.value) {
                 if (isArray) {
                     arrayLength = inputValue.value.length;
                     valueDesc = `Array (length ${arrayLength})`;
                 } else if (isDictionary) {
-                    var allKeys = keysOf(inputValue.value, inputValue.keyType);
+                    const allKeys = keysOf(inputValue.value, inputValue.keyType);
                     valueDesc = `Object (key count ${allKeys.length})`;
                 } else {
                     valueDesc = "Object";
@@ -189,13 +189,13 @@ export abstract class BaseSetEditor extends ObservableDisconnectedMixin(LitEleme
                 valueDesc = "null";
             }
 
-            var appendTypeName = isArray ? "[]" : "";
-            var typeName = isDictionary
+            const appendTypeName = isArray ? "[]" : "";
+            const typeName = isDictionary
                 ? `[key: ${inputValue.keyTypeName}]: ${inputValue.typeName}`
                 : `${inputValue.typeName}${appendTypeName}`;
 
-            var indentation = this.indentation + 1;
-            var setEditor = expanded
+            const indentation = this.indentation + 1;
+            const setEditor = expanded
                 ? html`
                     <set-editor
                         id="${inputValue.id}"
@@ -212,11 +212,11 @@ export abstract class BaseSetEditor extends ObservableDisconnectedMixin(LitEleme
                     </set-editor>`
                 : html``;
 
-            var expandedChange = (event: ExpandedChangeEvent) => {
+            const expandedChange = (event: ExpandedChangeEvent) => {
                 this.onExpandedChange(inputValue, event);
             };
 
-            var iconClick = (event: InspectContainerClickEvent) => {
+            const iconClick = (event: InspectContainerClickEvent) => {
                 event.stopPropagation();
                 this.handleInspectContainerClick(inputValue, event);
             };
@@ -239,12 +239,12 @@ export abstract class BaseSetEditor extends ObservableDisconnectedMixin(LitEleme
             `;
         }
 
-        var deleteFieldClick = (event: DeleteClickEvent) => {
+        const deleteFieldClick = (event: DeleteClickEvent) => {
             event.stopPropagation();
             this.handleDelete(event.detail);
         };
 
-        var editorValueChange = (event: EditorValueChangeEvent) => {
+        const editorValueChange = (event: EditorValueChangeEvent) => {
             event.stopPropagation();
             this.dispatchEvent(new SetEditorValueChangeEvent(event.detail));
         }
@@ -266,7 +266,7 @@ export abstract class BaseSetEditor extends ObservableDisconnectedMixin(LitEleme
             return;
         }
 
-        var reset = false;
+        let reset = false;
 
         if (!inputValue.value) {
             inputValue.value = this.dataDefaultFactories[inputValue.recordOrEnumName]();
@@ -285,15 +285,15 @@ export abstract class BaseSetEditor extends ObservableDisconnectedMixin(LitEleme
     }
 
     protected handleDelete(inputValue: DataInputValue): void {
-        var parentIsArray = this.parentInputValue && this.parentInputValue.modifier === DataInputModifier.Array;
-        var parentIsDictionary = this.parentInputValue && this.parentInputValue.modifier === DataInputModifier.Dictionary;
+        const parentIsArray = this.parentInputValue?.modifier === DataInputModifier.Array;
+        const parentIsDictionary = this.parentInputValue?.modifier === DataInputModifier.Dictionary;
 
         if (parentIsArray) {
             this.parentInputValue.value = this.parentInputValue.value.filter((val: any) => val !== inputValue.value);
         }
 
         if (parentIsDictionary) {
-            var entryWrapper = inputValue.value as IDictionaryEntryWrapper;
+            const entryWrapper = inputValue.value as IDictionaryEntryWrapper;
             this.parentInputValue.value[entryWrapper.key] = undefined;
         }
 
@@ -333,10 +333,10 @@ export abstract class BaseSetEditor extends ObservableDisconnectedMixin(LitEleme
                 this.handleDelete(inputValue);
                 return;
             case InspectIconType.Copy:
-                this.handleCopy(inputValue);
+                void this.handleCopy(inputValue);
                 return;
             case InspectIconType.Paste:
-                this.handlePaste(inputValue);
+                void this.handlePaste(inputValue);
                 return;
             default:
                 return;
@@ -370,15 +370,15 @@ export abstract class BaseSetEditor extends ObservableDisconnectedMixin(LitEleme
     }
 
     protected isRoot(): boolean {
-        return this.parentElement.tagName !== "INSPECT-CONTAINER-DATA";
+        return this.parentElement?.tagName !== "INSPECT-CONTAINER-DATA";
     }
 
     hideAllFieldEditors(): void {
-        this.shadowRoot.querySelectorAll("set-editor").forEach((value: Element) => {
+        this.shadowRoot?.querySelectorAll("set-editor").forEach((value: Element) => {
             (value as BaseSetEditor).hideAllFieldEditors();
         });
 
-        this.shadowRoot.querySelectorAll("value-editor").forEach((value: Element) => {
+        this.shadowRoot?.querySelectorAll("value-editor").forEach((value: Element) => {
             (value as ValueEditor).hideValueEditor();
         });
     }

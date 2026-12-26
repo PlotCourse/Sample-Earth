@@ -109,7 +109,7 @@ export abstract class BaseDateSharp {
             return;
         }
 
-        if (serialized.charAt(serialized.length - 1) === "Z") {
+        if (serialized.endsWith("Z")) {
             this._jsDate = new Date(serialized);
             this._kind = DateSharpKind.DateTimeUtc;
             this._offsetMinutes = 0;
@@ -117,10 +117,10 @@ export abstract class BaseDateSharp {
             return;
         }
 
-        var parts = serialized.split("+");
-        var offsetSign = 1;
-        var offset = "";
-        var baseDate = "";
+        let parts = serialized.split("+");
+        let offsetSign = 1;
+        let offset = "";
+        let baseDate = "";
 
         if (parts.length == 2) {
             baseDate = parts[0] + "Z";
@@ -146,13 +146,13 @@ export abstract class BaseDateSharp {
         }
 
         parts = offset.split(":");
-        var minutes = offsetSign * 60 * parseInt(parts[0], 10);
+        let minutes = offsetSign * 60 * parseInt(parts[0], 10);
 
         if (parts.length > 1) {
             minutes += (offsetSign * parseInt(parts[1], 10));
         }
 
-        var adjustMs = minutes * -60000;
+        const adjustMs = minutes * -60000;
         this._jsDate = new Date((new Date(baseDate)).getTime() + adjustMs);
         this._kind = DateSharpKind.Offset;
         this._offsetMinutes = minutes;
@@ -164,7 +164,7 @@ export abstract class BaseDateSharp {
         builder: (s: string) => TDateSharp,
         ...expectedKind: DateSharpKind[]): TDateSharp {
 
-        var d = builder(serialized);
+        const d = builder(serialized);
         d.validate(serialized, ...expectedKind);
 
         return d;
@@ -172,12 +172,12 @@ export abstract class BaseDateSharp {
 
     serialize(): string {
         if (this._kind === DateSharpKind.Offset) {
-            var minutes = Math.abs(this._offsetMinutes);
-            var sign = this._offsetMinutes < 0 ? "-" : "+";
-            var h = `${Math.floor(minutes / 60)}`.padStart(2, "0");
-            var m = `${Math.floor(minutes % 60)}`.padStart(2, "0");
-            var adjustMs = this._offsetMinutes * 60000;
-            var d = this.serializeBase(new Date(this._jsDate.getTime() + adjustMs), false);
+            const minutes = Math.abs(this._offsetMinutes);
+            const sign = this._offsetMinutes < 0 ? "-" : "+";
+            const h = `${Math.floor(minutes / 60)}`.padStart(2, "0");
+            const m = `${Math.floor(minutes % 60)}`.padStart(2, "0");
+            const adjustMs = this._offsetMinutes * 60000;
+            const d = this.serializeBase(new Date(this._jsDate.getTime() + adjustMs), false);
 
             return `${d}${sign}${h}:${m}`;
         }
@@ -193,8 +193,8 @@ export abstract class BaseDateSharp {
     }
 
     protected serializeBase(date: Date, utc: boolean): string {
-        var s = date.toISOString().split(".")[0];
-        var hnsString = `${this._hns}`.padStart(7, "0");
+        const s = date.toISOString().split(".")[0];
+        const hnsString = `${this._hns}`.padStart(7, "0");
 
         return utc
             ? `${s}.${hnsString}Z`
@@ -206,9 +206,9 @@ export abstract class BaseDateSharp {
             throw new Error(`Unable to parse BaseDateSharp: "${serialized}"`);
         }
 
-        if (expectedKind.indexOf(this.kind) === -1) {
-            var names = expectedKind.map(k => `DateSharpKind.${DateSharpKind[k]}`);
-            var lastIx = names.length - 1;
+        if (!expectedKind.includes(this.kind)) {
+            const names = expectedKind.map(k => `DateSharpKind.${DateSharpKind[k]}`);
+            const lastIx = names.length - 1;
 
             if (lastIx > 0) {
                 names[lastIx] = `or ${names[lastIx]}`;

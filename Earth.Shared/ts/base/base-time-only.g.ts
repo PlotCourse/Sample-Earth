@@ -27,16 +27,16 @@ import { TimeFrame } from "./time-frame.g";
 
 export abstract class BaseTimeOnly extends TimeFrame {
     static serializedNow(): string {
-        var d = DateSharp.now(DateSharpKind.Offset).serialize();
-        var parts = d.split("T");
-        var end = Math.max(parts[1].indexOf("+"), parts[1].indexOf("-"))
-        var time = parts[1].substring(0, end);
+        const d = DateSharp.now(DateSharpKind.Offset).serialize();
+        const parts = d.split("T");
+        const end = Math.max(parts[1].indexOf("+"), parts[1].indexOf("-"))
+        const time = parts[1].substring(0, end);
 
         return time;
     }
 
     static strictParseImpl<TTimeOnly extends BaseTimeOnly>(serialized: string, builder: (s: string) => TTimeOnly): TTimeOnly {
-        var ts = builder(serialized);
+        const ts = builder(serialized);
         ts.validate(serialized);
         return ts;
     }

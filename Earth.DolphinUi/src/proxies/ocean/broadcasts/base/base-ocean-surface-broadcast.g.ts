@@ -15,14 +15,14 @@ export abstract class BaseOceanSurfaceBroadcast extends BaseClientOceanSurfaceBr
     @lazyInject(ProxyTypes.Ocean_MapFromContractHurricaneCoordinate)
     private hurricaneCoordinateMapperFromContract!: IMapRecord<ContractData.HurricaneCoordinate, Data.HurricaneCoordinate>;
 
-    private _temperature$ = new BehaviorSubject<number>(null);
+    private _temperature$ = new BehaviorSubject<number | null>(null);
     private _messageNewHurricane$ = new BehaviorSubject<{
-        location: Data.HurricaneCoordinate}>(null);
+        location: Data.HurricaneCoordinate}>(null!);
 
-    get temperature$(): Observable<number> {
+    get temperature$(): Observable<number | null> {
         return this._temperature$.asObservable();
     }
-    get temperature(): number {
+    get temperature(): number | null {
         return this._temperature$.value;
     }
 
@@ -38,7 +38,7 @@ export abstract class BaseOceanSurfaceBroadcast extends BaseClientOceanSurfaceBr
             location: Data.HurricaneCoordinate) => void,
         unsubscribeSubject$: ReplaySubject<void>
     ): void {
-        var messageNewHurricane$ = this._messageNewHurricane$.asObservable();
+        const messageNewHurricane$ = this._messageNewHurricane$.asObservable();
         messageNewHurricane$.pipe(skip(1), takeUntil(unsubscribeSubject$))
             .subscribe({
                 next: (params: {

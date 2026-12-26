@@ -24,6 +24,7 @@ SOFTWARE.
 import { LitElement } from "@node_modules/lit";
 import { ReplaySubject } from "@node_modules/rxjs";
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- TypeScript requires a mixin's constructor type to take any[]
 type Constructor<T> = new (...args: any[]) => T;
 
 /**
@@ -34,12 +35,12 @@ type Constructor<T> = new (...args: any[]) => T;
  */
 
 export abstract class ObservableDisconnectedClass extends LitElement {
-    disconnected$: ReplaySubject<void>;
+    disconnected$!: ReplaySubject<void>;
 }
 
 export const ObservableDisconnectedMixin = <T extends Constructor<LitElement>>(base: T): T & Constructor<ObservableDisconnectedClass> => {
     return class ObservableDisconnected extends base {
-        disconnected$: ReplaySubject<void>;
+        disconnected$!: ReplaySubject<void>;
         connectedCallback(): void {
             super.connectedCallback();
             this.disconnected$ = new ReplaySubject<void>();

@@ -64,8 +64,8 @@ export abstract class BaseIocContainer {
         };
     }
 
-    resolve(name: symbol): object {
-        var r = this.resolversByName[name];
+    resolve(name: symbol): object | null {
+        const r = this.resolversByName[name];
 
         if (!r) {
             return null;
@@ -75,7 +75,7 @@ export abstract class BaseIocContainer {
             return r.value;
         }
 
-        var v = r.factory();
+        const v = r.factory!();
 
         if (r.isSingleton) {
             r.value = v;

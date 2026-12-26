@@ -16,9 +16,9 @@ export class BaseTricksService extends BaseClientTricksService {
     }
 
     public async backflip(
-    ): Promise<Data.DolphinCoordinate[]> {
-        var result = await this.contractBackflip(
+    ): Promise<Data.DolphinCoordinate[] | null> {
+        const result = await this.contractBackflip(
         );
-        return result?.records?.map(d => this.dolphinCoordinateMapperFromContract.mapRecord(d));
+        return result?.records?.map(d => this.dolphinCoordinateMapperFromContract.mapRecord(d)) ?? null;
     }
 }

@@ -2,8 +2,8 @@
 import * as Data from "../../../../../data/definitions.g";
 
 export interface IBaseOceanSurfaceBroadcast {
-    get temperature$(): Observable<number>;
-    get temperature(): number;
+    get temperature$(): Observable<number | null>;
+    get temperature(): number | null;
 
     subscribeToNewHurricane(
         callback: (

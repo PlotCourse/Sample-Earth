@@ -26,7 +26,7 @@ dataDefaultFactories["DolphinCoordinate"] = (): Data.DolphinCoordinate => {
         dolphinCoordinateId: 0,
         x: 0,
         y: 0
-    } as Data.DolphinCoordinate;
+    };
 }
 
 dataInputRecords["DolphinCoordinatePut"] = new DataInputRecord(
@@ -40,7 +40,7 @@ dataDefaultFactories["DolphinCoordinatePut"] = (): Data.DolphinCoordinatePut => 
     return {
         x: 0,
         y: 0
-    } as Data.DolphinCoordinatePut;
+    };
 }
 
 dataInputRecords["HurricaneCoordinate"] = new DataInputRecord(
@@ -56,7 +56,7 @@ dataDefaultFactories["HurricaneCoordinate"] = (): Data.HurricaneCoordinate => {
         hurricaneCoordinateId: 0,
         x: 0,
         y: 0
-    } as Data.HurricaneCoordinate;
+    };
 }
 
 dataInputRecords["HurricaneCoordinatePut"] = new DataInputRecord(
@@ -70,6 +70,6 @@ dataDefaultFactories["HurricaneCoordinatePut"] = (): Data.HurricaneCoordinatePut
     return {
         x: 0,
         y: 0
-    } as Data.HurricaneCoordinatePut;
+    };
 }
 

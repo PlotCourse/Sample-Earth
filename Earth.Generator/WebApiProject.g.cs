@@ -6,7 +6,7 @@ using PlotStax.Gen.Client.Attributes;
 namespace Earth.Generator;
 
 /// <summary>
-/// Provides a symbolic representation of the available PlotStax WebApi projects while avoiding any
+/// Provides a symbolic representation of the available PlotStax® WebApi projects while avoiding any
 /// reference from Generator to the AppHost.
 /// </summary>
 public enum WebApiProject

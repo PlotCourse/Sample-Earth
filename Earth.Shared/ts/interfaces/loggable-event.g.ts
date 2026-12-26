@@ -14,7 +14,7 @@
 export interface LoggableEvent {
     eventType: LoggableEventType;
     status: number;
-    error: Error;
+    error?: unknown;
     sourcePath: string;
     message: string;
 }

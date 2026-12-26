@@ -200,7 +200,7 @@ export abstract class BaseInspectList extends ObservableDisconnectedMixin(LitEle
 
     connectedCallback(): void {
         super.connectedCallback();
-        this.connectedCallbackAsync();
+        void this.connectedCallbackAsync();
     }
 
     private async connectedCallbackAsync(): Promise<void> {
@@ -221,7 +221,7 @@ export abstract class BaseInspectList extends ObservableDisconnectedMixin(LitEle
     }
 
     renderStyleToggle(): TemplateResult {
-        var iconType = this.isDarkMode()
+        const iconType = this.isDarkMode()
             ? InspectIconType.Light
             : InspectIconType.Dark;
 

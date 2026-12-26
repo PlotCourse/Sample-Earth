@@ -3,5 +3,5 @@
 export interface IBaseTricksService {
 
     backflip(
-    ): Promise<Data.DolphinCoordinate[]>;
+    ): Promise<Data.DolphinCoordinate[] | null>;
 }

@@ -26,10 +26,10 @@ import { mapBase64FromUint8Array } from "../../utils.g";
 export abstract class BaseDevUtilsImpl {
     replacer(key: string, value: any): any {
         if (typeof value === "object" && value !== null) {
-            var serialize = value["serialize"];
+            const serialize = value.serialize;
 
             if (serialize && {}.toString.call(serialize) === '[object Function]') {
-                var result = serialize.call(value);
+                const result = serialize.call(value);
                 return result;
             }
 

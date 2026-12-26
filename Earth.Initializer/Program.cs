@@ -1,6 +1,6 @@
 ﻿using PlotStax.Gen.Client;
 
-var initializer = new Initializer<Projects.Earth_AppHost>("Earth");
+var initializer = new Initializer("Earth");
 initializer
     .UseAllAvailableProjectsAsWebApis()
     .WriteFiles();

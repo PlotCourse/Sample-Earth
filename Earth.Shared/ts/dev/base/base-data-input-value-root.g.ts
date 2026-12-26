@@ -38,9 +38,9 @@ export abstract class BaseDataInputValueRoot<T> extends DataInputValue {
         dataFieldName: string,
         modifier: DataInputModifier,
         isRequired: boolean,
-        recordOrEnumName: string = "",
-        dataInputEnum: DataInputEnum = null,
-        keyType: string = "") {
+        recordOrEnumName = "",
+        dataInputEnum: DataInputEnum | null = null,
+        keyType = "") {
 
         super(
             () => { return this._root; },

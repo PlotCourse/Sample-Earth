@@ -99,13 +99,13 @@ export abstract class BaseInspectContainerSection extends InspectContainer {
     `;
 
     render(): TemplateResult {
-        var expandActionIcon = this.expanded
+        const expandActionIcon = this.expanded
             ? html`<inspect-icon .inspectIconType=${InspectIconType.Collapse}></inspect-icon>`
             : html`<inspect-icon .inspectIconType=${InspectIconType.Expand}></inspect-icon>`;
-        var title = this.expanded
+        const title = this.expanded
             ? "Tap/Click to Collapse Section"
             : "Tap/Click to Expand Section";
-        var titleBarClass = this.expanded
+        const titleBarClass = this.expanded
             ? "title-bar title-bar-expanded"
             : "title-bar title-bar-collapsed"
         return html`

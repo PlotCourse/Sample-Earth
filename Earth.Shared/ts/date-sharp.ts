@@ -4,13 +4,13 @@ export { DateSharpKind }
 
 export class DateSharp extends BaseDateSharp {
     static now(kind: DateSharpKind): DateSharp {
-        var d = new DateSharp("");
+        const d = new DateSharp("");
         d.kind = kind;        
         return d;
     }
 
     static strictParse(serialized: string, ...expectedKind: DateSharpKind[]): DateSharp {
-        var builder = (s: string) => {
+        const builder = (s: string) => {
             return new DateSharp(s);
         };
 

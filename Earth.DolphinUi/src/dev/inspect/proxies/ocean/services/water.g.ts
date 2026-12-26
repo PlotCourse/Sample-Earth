@@ -143,133 +143,133 @@ export class Water extends BaseInspectService {
 
     private async updateWaterStateInspectorCall(): Promise<void> {
         try {
-            var result = await this.waterService.updateWaterState();
+            const result = await this.waterService.updateWaterState();
 
             dataResultCache[Water.cacheKey.updateWaterState] = recordStringify(result);
         } catch(ex) {
-            dataResultCache[Water.cacheKey.updateWaterState] = `ERROR: ${ex.message}`;
+            dataResultCache[Water.cacheKey.updateWaterState] = `ERROR: ${ex instanceof Error ? ex.message : String(ex)}`;
         }
 
         this.requestUpdate();
     }
 
     private async getDolphinCoordinateInspectorCall(): Promise<void> {
-        var params = dataInputValuesCache[Water.cacheKey.getDolphinCoordinate];
+        const params = dataInputValuesCache[Water.cacheKey.getDolphinCoordinate];
 
         try {
-            var result = await this.waterService.getDolphinCoordinate(
+            const result = await this.waterService.getDolphinCoordinate(
                 params[0].value);
 
             dataResultCache[Water.cacheKey.getDolphinCoordinate] = recordStringify(result);
         } catch(ex) {
-            dataResultCache[Water.cacheKey.getDolphinCoordinate] = `ERROR: ${ex.message}`;
+            dataResultCache[Water.cacheKey.getDolphinCoordinate] = `ERROR: ${ex instanceof Error ? ex.message : String(ex)}`;
         }
 
         this.requestUpdate();
     }
 
     private async addDolphinCoordinateInspectorCall(): Promise<void> {
-        var params = dataInputValuesCache[Water.cacheKey.addDolphinCoordinate];
+        const params = dataInputValuesCache[Water.cacheKey.addDolphinCoordinate];
 
         try {
-            var result = await this.waterService.addDolphinCoordinate(
+            const result = await this.waterService.addDolphinCoordinate(
                 params[0].value);
 
             dataResultCache[Water.cacheKey.addDolphinCoordinate] = recordStringify(result);
         } catch(ex) {
-            dataResultCache[Water.cacheKey.addDolphinCoordinate] = `ERROR: ${ex.message}`;
+            dataResultCache[Water.cacheKey.addDolphinCoordinate] = `ERROR: ${ex instanceof Error ? ex.message : String(ex)}`;
         }
 
         this.requestUpdate();
     }
 
     private async replaceDolphinCoordinateInspectorCall(): Promise<void> {
-        var params = dataInputValuesCache[Water.cacheKey.replaceDolphinCoordinate];
+        const params = dataInputValuesCache[Water.cacheKey.replaceDolphinCoordinate];
 
         try {
-            var result = await this.waterService.replaceDolphinCoordinate(
+            const result = await this.waterService.replaceDolphinCoordinate(
                 params[0].value,
                 params[1].value);
 
             dataResultCache[Water.cacheKey.replaceDolphinCoordinate] = recordStringify(result);
         } catch(ex) {
-            dataResultCache[Water.cacheKey.replaceDolphinCoordinate] = `ERROR: ${ex.message}`;
+            dataResultCache[Water.cacheKey.replaceDolphinCoordinate] = `ERROR: ${ex instanceof Error ? ex.message : String(ex)}`;
         }
 
         this.requestUpdate();
     }
 
     private async deleteDolphinCoordinateInspectorCall(): Promise<void> {
-        var params = dataInputValuesCache[Water.cacheKey.deleteDolphinCoordinate];
+        const params = dataInputValuesCache[Water.cacheKey.deleteDolphinCoordinate];
 
         try {
-            var result = await this.waterService.deleteDolphinCoordinate(
+            const result = await this.waterService.deleteDolphinCoordinate(
                 params[0].value);
 
             dataResultCache[Water.cacheKey.deleteDolphinCoordinate] = recordStringify(result);
         } catch(ex) {
-            dataResultCache[Water.cacheKey.deleteDolphinCoordinate] = `ERROR: ${ex.message}`;
+            dataResultCache[Water.cacheKey.deleteDolphinCoordinate] = `ERROR: ${ex instanceof Error ? ex.message : String(ex)}`;
         }
 
         this.requestUpdate();
     }
 
     private async getHurricaneCoordinateInspectorCall(): Promise<void> {
-        var params = dataInputValuesCache[Water.cacheKey.getHurricaneCoordinate];
+        const params = dataInputValuesCache[Water.cacheKey.getHurricaneCoordinate];
 
         try {
-            var result = await this.waterService.getHurricaneCoordinate(
+            const result = await this.waterService.getHurricaneCoordinate(
                 params[0].value);
 
             dataResultCache[Water.cacheKey.getHurricaneCoordinate] = recordStringify(result);
         } catch(ex) {
-            dataResultCache[Water.cacheKey.getHurricaneCoordinate] = `ERROR: ${ex.message}`;
+            dataResultCache[Water.cacheKey.getHurricaneCoordinate] = `ERROR: ${ex instanceof Error ? ex.message : String(ex)}`;
         }
 
         this.requestUpdate();
     }
 
     private async addHurricaneCoordinateInspectorCall(): Promise<void> {
-        var params = dataInputValuesCache[Water.cacheKey.addHurricaneCoordinate];
+        const params = dataInputValuesCache[Water.cacheKey.addHurricaneCoordinate];
 
         try {
-            var result = await this.waterService.addHurricaneCoordinate(
+            const result = await this.waterService.addHurricaneCoordinate(
                 params[0].value);
 
             dataResultCache[Water.cacheKey.addHurricaneCoordinate] = recordStringify(result);
         } catch(ex) {
-            dataResultCache[Water.cacheKey.addHurricaneCoordinate] = `ERROR: ${ex.message}`;
+            dataResultCache[Water.cacheKey.addHurricaneCoordinate] = `ERROR: ${ex instanceof Error ? ex.message : String(ex)}`;
         }
 
         this.requestUpdate();
     }
 
     private async replaceHurricaneCoordinateInspectorCall(): Promise<void> {
-        var params = dataInputValuesCache[Water.cacheKey.replaceHurricaneCoordinate];
+        const params = dataInputValuesCache[Water.cacheKey.replaceHurricaneCoordinate];
 
         try {
-            var result = await this.waterService.replaceHurricaneCoordinate(
+            const result = await this.waterService.replaceHurricaneCoordinate(
                 params[0].value,
                 params[1].value);
 
             dataResultCache[Water.cacheKey.replaceHurricaneCoordinate] = recordStringify(result);
         } catch(ex) {
-            dataResultCache[Water.cacheKey.replaceHurricaneCoordinate] = `ERROR: ${ex.message}`;
+            dataResultCache[Water.cacheKey.replaceHurricaneCoordinate] = `ERROR: ${ex instanceof Error ? ex.message : String(ex)}`;
         }
 
         this.requestUpdate();
     }
 
     private async deleteHurricaneCoordinateInspectorCall(): Promise<void> {
-        var params = dataInputValuesCache[Water.cacheKey.deleteHurricaneCoordinate];
+        const params = dataInputValuesCache[Water.cacheKey.deleteHurricaneCoordinate];
 
         try {
-            var result = await this.waterService.deleteHurricaneCoordinate(
+            const result = await this.waterService.deleteHurricaneCoordinate(
                 params[0].value);
 
             dataResultCache[Water.cacheKey.deleteHurricaneCoordinate] = recordStringify(result);
         } catch(ex) {
-            dataResultCache[Water.cacheKey.deleteHurricaneCoordinate] = `ERROR: ${ex.message}`;
+            dataResultCache[Water.cacheKey.deleteHurricaneCoordinate] = `ERROR: ${ex instanceof Error ? ex.message : String(ex)}`;
         }
 
         this.requestUpdate();

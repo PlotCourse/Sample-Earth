@@ -108,9 +108,9 @@ export abstract class BaseInspectIcon extends LitElement {
     inspectIconType!: InspectIconType;
 
     render(): TemplateResult {
-        var svg = this.renderSvg();
+        const svg = this.renderSvg();
 
-        var cursorClass = this.inspectIconType === InspectIconType.DragDots
+        const cursorClass = this.inspectIconType === InspectIconType.DragDots
             ? "main main-move"
             : "main main-pointer";
 

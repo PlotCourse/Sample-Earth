@@ -3,15 +3,15 @@
 }
 
 export function readCookies(): { [name: string]: string } {
-    var ix: { [name: string]: string } = {};
-    var allCookies = document.cookie;
+    const ix: { [name: string]: string } = {};
+    const allCookies = document.cookie;
 
-    var cookies = allCookies.split(";");
+    const cookies = allCookies.split(";");
 
-    for (var c of cookies) {
-        var parts = c.split("=");
-        var name = parts[0]?.trim()?.toLowerCase();
-        var val = parts[1]?.trim();
+    for (const c of cookies) {
+        const parts = c.split("=");
+        const name = parts[0]?.trim()?.toLowerCase();
+        const val = parts[1]?.trim();
 
         if (name && val) {
             ix[name] = val;
@@ -22,6 +22,6 @@ export function readCookies(): { [name: string]: string } {
 }
 
 export function readCookie(name: string): string {
-    var ix = readCookies();
+    const ix = readCookies();
     return ix[name.toLowerCase()];
 }

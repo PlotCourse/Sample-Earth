@@ -35,14 +35,14 @@ export abstract class BaseRetryPolicy {
         this._next = 0;
     }
 
-    nextRetryDelayInMs(): number {
-        var allUsed = this._next == this._intervalsInSeconds.length;
+    nextRetryDelayInMs(): number | null {
+        const allUsed = this._next == this._intervalsInSeconds.length;
 
         if (allUsed && !this._neverGiveUp) {
             return null;
         }
 
-        var ix = allUsed
+        const ix = allUsed
             ? this._intervalsInSeconds.length - 1
             : this._next;
 

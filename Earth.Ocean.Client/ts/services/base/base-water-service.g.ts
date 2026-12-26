@@ -30,18 +30,18 @@ export abstract class BaseWaterService {
 
     protected async contractUpdateWaterState(
     ): Promise<void> {
-        var jsFetchRequest = this.contractUpdateWaterStatePrepareRequest(
+        const jsFetchRequest = this.contractUpdateWaterStatePrepareRequest(
             new Request(`${this._proxyUri}/ocean/water`, {
                 method: "GET",
                 cache: "no-store"
             }));
 
-        var response: Response;
+        let response: Response;
 
         try {
             response = await fetch(jsFetchRequest);
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.FetchError,
                 status: 0,
                 error: e,
@@ -55,7 +55,7 @@ export abstract class BaseWaterService {
         }
 
         if (!response.ok) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseNotOk,
                 status: response.status,
                 error: undefined,
@@ -83,19 +83,19 @@ export abstract class BaseWaterService {
     protected async contractGetDolphinCoordinate(
         dolphinCoordinateId: number
     ): Promise<ResultItem<ContractData.DolphinCoordinate>> {
-        var jsFetchRequest = this.contractGetDolphinCoordinatePrepareRequest(
+        const jsFetchRequest = this.contractGetDolphinCoordinatePrepareRequest(
             dolphinCoordinateId,
             new Request(`${this._proxyUri}/ocean/water/dolphincoordinate/${dolphinCoordinateId}`, {
                 method: "GET",
                 cache: "no-store"
             }));
 
-        var response: Response;
+        let response: Response;
 
         try {
             response = await fetch(jsFetchRequest);
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.FetchError,
                 status: 0,
                 error: e,
@@ -113,7 +113,7 @@ export abstract class BaseWaterService {
         }
 
         if (!response.ok) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseNotOk,
                 status: response.status,
                 error: undefined,
@@ -131,11 +131,9 @@ export abstract class BaseWaterService {
         }
 
         try {
-            var result = await response.json();
-
-            return result as ResultItem<ContractData.DolphinCoordinate>;
+            return await response.json() as ResultItem<ContractData.DolphinCoordinate>;
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseParseFailure,
                 status: 0,
                 error: e,
@@ -167,7 +165,7 @@ export abstract class BaseWaterService {
     protected async contractAddDolphinCoordinate(
         dolphinCoordinate: ContractData.DolphinCoordinate
     ): Promise<ResultItem<ContractData.DolphinCoordinate>> {
-        var jsFetchRequest = this.contractAddDolphinCoordinatePrepareRequest(
+        const jsFetchRequest = this.contractAddDolphinCoordinatePrepareRequest(
             dolphinCoordinate,
             new Request(`${this._proxyUri}/ocean/water/dolphincoordinate`, {
                 method: "POST",
@@ -178,12 +176,12 @@ export abstract class BaseWaterService {
                 }
             }));
 
-        var response: Response;
+        let response: Response;
 
         try {
             response = await fetch(jsFetchRequest);
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.FetchError,
                 status: 0,
                 error: e,
@@ -201,7 +199,7 @@ export abstract class BaseWaterService {
         }
 
         if (!response.ok) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseNotOk,
                 status: response.status,
                 error: undefined,
@@ -219,11 +217,9 @@ export abstract class BaseWaterService {
         }
 
         try {
-            var result = await response.json();
-
-            return result as ResultItem<ContractData.DolphinCoordinate>;
+            return await response.json() as ResultItem<ContractData.DolphinCoordinate>;
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseParseFailure,
                 status: 0,
                 error: e,
@@ -257,7 +253,7 @@ export abstract class BaseWaterService {
         dolphinCoordinateId: number,
         dolphinCoordinatePut: ContractData.DolphinCoordinatePut
     ): Promise<ResultItem<ContractData.DolphinCoordinate>> {
-        var jsFetchRequest = this.contractReplaceDolphinCoordinatePrepareRequest(
+        const jsFetchRequest = this.contractReplaceDolphinCoordinatePrepareRequest(
             dolphinCoordinateId,
             dolphinCoordinatePut,
             new Request(`${this._proxyUri}/ocean/water/dolphincoordinate/${dolphinCoordinateId}`, {
@@ -269,12 +265,12 @@ export abstract class BaseWaterService {
                 }
             }));
 
-        var response: Response;
+        let response: Response;
 
         try {
             response = await fetch(jsFetchRequest);
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.FetchError,
                 status: 0,
                 error: e,
@@ -292,7 +288,7 @@ export abstract class BaseWaterService {
         }
 
         if (!response.ok) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseNotOk,
                 status: response.status,
                 error: undefined,
@@ -310,11 +306,9 @@ export abstract class BaseWaterService {
         }
 
         try {
-            var result = await response.json();
-
-            return result as ResultItem<ContractData.DolphinCoordinate>;
+            return await response.json() as ResultItem<ContractData.DolphinCoordinate>;
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseParseFailure,
                 status: 0,
                 error: e,
@@ -346,19 +340,19 @@ export abstract class BaseWaterService {
     protected async contractDeleteDolphinCoordinate(
         dolphinCoordinateId: number
     ): Promise<Result> {
-        var jsFetchRequest = this.contractDeleteDolphinCoordinatePrepareRequest(
+        const jsFetchRequest = this.contractDeleteDolphinCoordinatePrepareRequest(
             dolphinCoordinateId,
             new Request(`${this._proxyUri}/ocean/water/dolphincoordinate/${dolphinCoordinateId}`, {
                 method: "DELETE",
                 cache: "no-store"
             }));
 
-        var response: Response;
+        let response: Response;
 
         try {
             response = await fetch(jsFetchRequest);
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.FetchError,
                 status: 0,
                 error: e,
@@ -375,7 +369,7 @@ export abstract class BaseWaterService {
         }
 
         if (!response.ok) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseNotOk,
                 status: response.status,
                 error: undefined,
@@ -392,11 +386,9 @@ export abstract class BaseWaterService {
         }
 
         try {
-            var result = await response.json();
-
-            return result as Result;
+            return await response.json() as Result;
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseParseFailure,
                 status: 0,
                 error: e,
@@ -427,19 +419,19 @@ export abstract class BaseWaterService {
     protected async contractGetHurricaneCoordinate(
         hurricaneCoordinateId: number
     ): Promise<ResultItem<ContractData.HurricaneCoordinate>> {
-        var jsFetchRequest = this.contractGetHurricaneCoordinatePrepareRequest(
+        const jsFetchRequest = this.contractGetHurricaneCoordinatePrepareRequest(
             hurricaneCoordinateId,
             new Request(`${this._proxyUri}/ocean/water/hurricanecoordinate/${hurricaneCoordinateId}`, {
                 method: "GET",
                 cache: "no-store"
             }));
 
-        var response: Response;
+        let response: Response;
 
         try {
             response = await fetch(jsFetchRequest);
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.FetchError,
                 status: 0,
                 error: e,
@@ -457,7 +449,7 @@ export abstract class BaseWaterService {
         }
 
         if (!response.ok) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseNotOk,
                 status: response.status,
                 error: undefined,
@@ -475,11 +467,9 @@ export abstract class BaseWaterService {
         }
 
         try {
-            var result = await response.json();
-
-            return result as ResultItem<ContractData.HurricaneCoordinate>;
+            return await response.json() as ResultItem<ContractData.HurricaneCoordinate>;
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseParseFailure,
                 status: 0,
                 error: e,
@@ -511,7 +501,7 @@ export abstract class BaseWaterService {
     protected async contractAddHurricaneCoordinate(
         hurricaneCoordinate: ContractData.HurricaneCoordinate
     ): Promise<ResultItem<ContractData.HurricaneCoordinate>> {
-        var jsFetchRequest = this.contractAddHurricaneCoordinatePrepareRequest(
+        const jsFetchRequest = this.contractAddHurricaneCoordinatePrepareRequest(
             hurricaneCoordinate,
             new Request(`${this._proxyUri}/ocean/water/hurricanecoordinate`, {
                 method: "POST",
@@ -522,12 +512,12 @@ export abstract class BaseWaterService {
                 }
             }));
 
-        var response: Response;
+        let response: Response;
 
         try {
             response = await fetch(jsFetchRequest);
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.FetchError,
                 status: 0,
                 error: e,
@@ -545,7 +535,7 @@ export abstract class BaseWaterService {
         }
 
         if (!response.ok) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseNotOk,
                 status: response.status,
                 error: undefined,
@@ -563,11 +553,9 @@ export abstract class BaseWaterService {
         }
 
         try {
-            var result = await response.json();
-
-            return result as ResultItem<ContractData.HurricaneCoordinate>;
+            return await response.json() as ResultItem<ContractData.HurricaneCoordinate>;
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseParseFailure,
                 status: 0,
                 error: e,
@@ -601,7 +589,7 @@ export abstract class BaseWaterService {
         hurricaneCoordinateId: number,
         hurricaneCoordinatePut: ContractData.HurricaneCoordinatePut
     ): Promise<ResultItem<ContractData.HurricaneCoordinate>> {
-        var jsFetchRequest = this.contractReplaceHurricaneCoordinatePrepareRequest(
+        const jsFetchRequest = this.contractReplaceHurricaneCoordinatePrepareRequest(
             hurricaneCoordinateId,
             hurricaneCoordinatePut,
             new Request(`${this._proxyUri}/ocean/water/hurricanecoordinate/${hurricaneCoordinateId}`, {
@@ -613,12 +601,12 @@ export abstract class BaseWaterService {
                 }
             }));
 
-        var response: Response;
+        let response: Response;
 
         try {
             response = await fetch(jsFetchRequest);
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.FetchError,
                 status: 0,
                 error: e,
@@ -636,7 +624,7 @@ export abstract class BaseWaterService {
         }
 
         if (!response.ok) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseNotOk,
                 status: response.status,
                 error: undefined,
@@ -654,11 +642,9 @@ export abstract class BaseWaterService {
         }
 
         try {
-            var result = await response.json();
-
-            return result as ResultItem<ContractData.HurricaneCoordinate>;
+            return await response.json() as ResultItem<ContractData.HurricaneCoordinate>;
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseParseFailure,
                 status: 0,
                 error: e,
@@ -690,19 +676,19 @@ export abstract class BaseWaterService {
     protected async contractDeleteHurricaneCoordinate(
         hurricaneCoordinateId: number
     ): Promise<Result> {
-        var jsFetchRequest = this.contractDeleteHurricaneCoordinatePrepareRequest(
+        const jsFetchRequest = this.contractDeleteHurricaneCoordinatePrepareRequest(
             hurricaneCoordinateId,
             new Request(`${this._proxyUri}/ocean/water/hurricanecoordinate/${hurricaneCoordinateId}`, {
                 method: "DELETE",
                 cache: "no-store"
             }));
 
-        var response: Response;
+        let response: Response;
 
         try {
             response = await fetch(jsFetchRequest);
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.FetchError,
                 status: 0,
                 error: e,
@@ -719,7 +705,7 @@ export abstract class BaseWaterService {
         }
 
         if (!response.ok) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseNotOk,
                 status: response.status,
                 error: undefined,
@@ -736,11 +722,9 @@ export abstract class BaseWaterService {
         }
 
         try {
-            var result = await response.json();
-
-            return result as Result;
+            return await response.json() as Result;
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseParseFailure,
                 status: 0,
                 error: e,

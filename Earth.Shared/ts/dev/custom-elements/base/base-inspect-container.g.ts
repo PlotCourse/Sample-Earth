@@ -21,7 +21,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
-import { LitElement, html, css, TemplateResult } from "@node_modules/lit";
+import { LitElement, html, TemplateResult } from "@node_modules/lit";
 import { property } from "@node_modules/lit/decorators.js";
 
 export class ExpandedChangeEvent extends CustomEvent<boolean> {
@@ -55,7 +55,7 @@ export abstract class BaseInspectContainer extends LitElement {
 
         event.stopPropagation();
 
-        this.handleScrollIntoViewAsync();
+        void this.handleScrollIntoViewAsync();
     }
 
     private async handleScrollIntoViewAsync(): Promise<void> {

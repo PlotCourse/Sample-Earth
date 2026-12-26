@@ -25,7 +25,7 @@ export abstract class BaseOceanSurfaceBroadcast {
         this._hubConnection = this.buildHubConnection(hubUrl);
 
         this.setupHubConnection(new RetryPolicy([0,0,5,5,30], true));
-        this.connectWithRetry(false, new RetryPolicy([5,5,30], true));
+        void this.connectWithRetry(false, new RetryPolicy([5,5,30], true));
     }
 
     protected abstract processTemperature(
@@ -49,10 +49,10 @@ export abstract class BaseOceanSurfaceBroadcast {
     }
 
     protected setupHubConnection(disconnectionRetryPolicy: RetryPolicy): void {
-        this._hubConnection.onclose(async () => {
+        this._hubConnection.onclose(() => {
 
             disconnectionRetryPolicy.reset();
-            this.connectWithRetry(true, disconnectionRetryPolicy);
+            void this.connectWithRetry(true, disconnectionRetryPolicy);
         });
 
 
@@ -63,7 +63,7 @@ export abstract class BaseOceanSurfaceBroadcast {
 
                 this.processTemperature(observables.temperature);
             } catch (err) {
-                var event = {
+                const event = {
                     eventType: LoggableEventType.BroadcastHubInitializeObservablesError,
                     status: 0,
                     error: err,
@@ -81,7 +81,7 @@ export abstract class BaseOceanSurfaceBroadcast {
             try {
                 this.processTemperature(temperature);
             } catch (err) {
-                var event = {
+                const event = {
                     eventType: LoggableEventType.BroadcastHubObservableUpdateError,
                     status: 0,
                     error: err,
@@ -99,7 +99,7 @@ export abstract class BaseOceanSurfaceBroadcast {
                 this.processNewHurricane(
                     location);
             } catch (err) {
-                var event = {
+                const event = {
                     eventType: LoggableEventType.BroadcastHubMessageError,
                     status: 0,
                     error: err,
@@ -121,7 +121,7 @@ export abstract class BaseOceanSurfaceBroadcast {
     }
 
     protected async connectWithRetry(firstIsRetry: boolean, retryPolicy: RetryPolicy): Promise<void> {
-        var nextDelayInMs = retryPolicy.nextRetryDelayInMs();
+        const nextDelayInMs = retryPolicy.nextRetryDelayInMs();
 
         if (!firstIsRetry) {
             try {
@@ -131,7 +131,7 @@ export abstract class BaseOceanSurfaceBroadcast {
                 return;
             } catch (err) {
                 if (nextDelayInMs == null) {
-                    var event = {
+                    const event = {
                         eventType: LoggableEventType.BroadcastHubConnectionError,
                         status: 0,
                         error: err,
@@ -146,6 +146,6 @@ export abstract class BaseOceanSurfaceBroadcast {
             }
         }
 
-        setTimeout(() => this.connectWithRetry(false, retryPolicy), nextDelayInMs);
+        setTimeout(() => void this.connectWithRetry(false, retryPolicy), nextDelayInMs ?? 0);
     }
 }

@@ -77,7 +77,7 @@ export class EarthOcean extends BaseEarthOcean {
     private animating = false;
 
     render(): TemplateResult {
-        var all = [];
+        const all = [];
 
         for (const id in this.allDolphins) {
             if (Object.prototype.hasOwnProperty.call(this.allDolphins, id)) {
@@ -117,16 +117,21 @@ export class EarthOcean extends BaseEarthOcean {
 
     private onBackflip(event: PointerEvent): void {
         event.stopPropagation();
-        this.handleBackflip();
+        void this.handleBackflip();
     }
 
     private async handleBackflip(): Promise<void> {
         this.backflipCounter++;
         
-        var coords = await this._dolphinTricksService.backflip();
-        var id = coords[0].dolphinCoordinateId;
-        var nowInMs = new Date().getTime();
-        var dolphin = {
+        const coords = await this._dolphinTricksService.backflip();
+
+        if (!coords) {
+            return;
+        }
+
+        const id = coords[0].dolphinCoordinateId;
+        const nowInMs = new Date().getTime();
+        const dolphin = {
             id,
             startX: coords[0].x,
             startY: coords[0].y,
@@ -148,35 +153,35 @@ export class EarthOcean extends BaseEarthOcean {
     }
 
     private doAnimation(): void {
-        var elementUpdate = false;
-        var nowInMs = new Date().getTime();
-        var count = 0;
+        let elementUpdate = false;
+        const nowInMs = new Date().getTime();
+        let count = 0;
 
         for (const id in this.allDolphins) {
             if (Object.prototype.hasOwnProperty.call(this.allDolphins, id)) {
-                var state = this.allDolphins[id];
-                var timePassedInMs = nowInMs - state.animationStartedInMs;
+                const state = this.allDolphins[id];
+                const timePassedInMs = nowInMs - state.animationStartedInMs;
 
                 if (timePassedInMs > EarthOcean.animationDurationInMs) {
                     delete this.allDolphins[id];
                     elementUpdate = true;
                 } else {
                     count++;
-                    var mainGroup = this.shadowRoot.querySelector(`#main_${id}`) as SVGGElement;
-                    var dolphinShape = mainGroup.querySelector(`#dolphinShape_${id}`) as SVGGElement;
-                    var dolphin = dolphinShape.querySelector(`#dolphin_${id}`) as SVGGElement;
+                    const mainGroup = this.shadowRoot!.querySelector(`#main_${id}`)!;
+                    const dolphinShape = mainGroup.querySelector(`#dolphinShape_${id}`)!;
+                    const dolphin = dolphinShape.querySelector(`#dolphin_${id}`)!;
 
-                    var timePortion = timePassedInMs / EarthOcean.animationDurationInMs;
-                    var mainX = 576 * (state.startX + (timePortion * (state.endX - state.startX))) / 100;
-                    var mainY = 280 + (state.startY / 2);
-                    var scale = .005 + (.045 * (state.startY / 100));
+                    const timePortion = timePassedInMs / EarthOcean.animationDurationInMs;
+                    const mainX = 576 * (state.startX + (timePortion * (state.endX - state.startX))) / 100;
+                    const mainY = 280 + (state.startY / 2);
+                    const scale = .005 + (.045 * (state.startY / 100));
 
                     mainGroup.setAttribute("transform", `translate(${mainX}, ${mainY}) scale(${scale})`);
 
-                    var elevation = -(Math.sin(Math.PI * timePortion) * 2500);
-                    var flip = (-180 * timePortion) - 90;
-                    var x = -512 * scale;
-                    var invert = state.disobedient ? "scale(1, -1)" : "";
+                    const elevation = -(Math.sin(Math.PI * timePortion) * 2500);
+                    const flip = (-180 * timePortion) - 90;
+                    const x = -512 * scale;
+                    const invert = state.disobedient ? "scale(1, -1)" : "";
                     dolphin.setAttribute("transform", `translate(${x}, ${elevation}) rotate(${flip}) ${invert}`);
                 }
             }

@@ -159,6 +159,7 @@
       "Earth.Shared\\Data\\ReadOnlyRecords.g.cs",
       "Earth.Shared\\Data\\Result.g.cs",
       "Earth.Shared\\Data\\Wrappers\\Definitions.g.cs",
+      "Earth.Shared\\tsconfig.g.json",
       "Earth.Shared\\Utils.g.cs",
       "Earth.Shared\\ts\\base\\base-date-sharp.g.ts",
       "Earth.Shared\\ts\\base\\base-retry-policy.g.ts",
@@ -255,7 +256,7 @@
       },
       {
         "filePath": "Earth.DolphinUi\\src\\dev\\index.ts",
-        "hash": "a1b3aeaa7f35982d55476ae835922675"
+        "hash": "b85034fcbb44499a0a1343214b0c1e1a"
       },
       {
         "filePath": "Earth.DolphinUi\\src\\earth-ocean.ts",
@@ -266,8 +267,12 @@
         "hash": "21043e2f1e1bbeb2d1e2529fb186be52"
       },
       {
+        "filePath": "Earth.DolphinUi\\eslint.config.js",
+        "hash": "44d50e1caff099a9190aa44fe7292bfb"
+      },
+      {
         "filePath": "Earth.DolphinUi\\package.json",
-        "hash": "12b66a71e050bcdc15c01ff912afbd0b"
+        "hash": "ff253f03fe0d964fe581cf828047f029"
       },
       {
         "filePath": "Earth.DolphinUi\\src\\dependencies\\bindings.ts",
@@ -287,7 +292,7 @@
       },
       {
         "filePath": "Earth.DolphinUi\\vite.config.ts",
-        "hash": "0de1af554e1b342bb78ceff98d305fbc"
+        "hash": "d27365ff696512b73f6e105e1c652bce"
       },
       {
         "filePath": "Earth.Ocean.Client\\Services\\WaterRestClient.cs",
@@ -551,7 +556,7 @@
       },
       {
         "filePath": "Earth.Shared\\tsconfig.json",
-        "hash": "884faf8a9ae4df572504949a9389412c"
+        "hash": "5d627c194123ce8a346033982bda2017"
       },
       {
         "filePath": "Earth.Shared\\UtilsImpl.cs",
@@ -563,11 +568,11 @@
       },
       {
         "filePath": "Earth.Shared\\ts\\cookies.ts",
-        "hash": "40003a37cc7196a5987ac366326314ae"
+        "hash": "ff6eb208fd181a1158c18ec9ca5d7f8a"
       },
       {
         "filePath": "Earth.Shared\\ts\\date-sharp.ts",
-        "hash": "c4289bcbfb0a41ee0b0fe4c0509b42a2"
+        "hash": "a523e5511d4cba331020580f6fd95791"
       },
       {
         "filePath": "Earth.Shared\\ts\\dev\\broadcast-received-info.ts",
@@ -643,11 +648,11 @@
       },
       {
         "filePath": "Earth.Shared\\ts\\ioc\\ioc.ts",
-        "hash": "cb45ab5cf2ab0ba3d02748294ef08d6a"
+        "hash": "2dc1d9877610458f192b33aa72a85aab"
       },
       {
         "filePath": "Earth.Shared\\ts\\mixins\\observable-disconnected-mixin.ts",
-        "hash": "14955ac04abfd773018be1e2e5de6470"
+        "hash": "82dce5fcb20f44f9afe97ca7529f77d1"
       },
       {
         "filePath": "Earth.Shared\\ts\\retry-policy.ts",
@@ -655,11 +660,11 @@
       },
       {
         "filePath": "Earth.Shared\\ts\\time-only.ts",
-        "hash": "ae95bd761bd2326d3987ded47460ee09"
+        "hash": "71842972465887aaaf25f1d8028b8e78"
       },
       {
         "filePath": "Earth.Shared\\ts\\time-span.ts",
-        "hash": "5ccd7f5bc7bbc11c54cc1244b7984cf8"
+        "hash": "ab1780c94289425b54b2074fed3dcdc6"
       },
       {
         "filePath": "Earth.Shared\\ts\\utils-impl.ts",

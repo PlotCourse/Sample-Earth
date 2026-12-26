@@ -25,7 +25,7 @@ export class OceanSurface extends BaseInspectBroadcast {
 
     connectedCallback(): void {
         super.connectedCallback();
-        this.connectedCallbackAsync();
+        void this.connectedCallbackAsync();
     }
 
     private async connectedCallbackAsync(): Promise<void> {
@@ -42,9 +42,9 @@ export class OceanSurface extends BaseInspectBroadcast {
         );
     }
 
-    private handleTemperature(value: number): void {
-        var cache = broadcastReceivedInfoCache[OceanSurface.observablesCacheKey];
-        var info = new BroadcastReceivedInfo(
+    private handleTemperature(value: number | null): void {
+        const cache = broadcastReceivedInfoCache[OceanSurface.observablesCacheKey];
+        const info = new BroadcastReceivedInfo(
             new Date(),
             "Temperature",
             recordStringify(value),
@@ -62,8 +62,8 @@ export class OceanSurface extends BaseInspectBroadcast {
     private messageNewHurricane(
         location: Data.HurricaneCoordinate): void {
 
-        var cache = broadcastReceivedInfoCache[OceanSurface.messagesCacheKey];
-        var value = {
+        const cache = broadcastReceivedInfoCache[OceanSurface.messagesCacheKey];
+        const value = {
             message: "NewHurricane",
             parameters: [
                 {
@@ -73,7 +73,7 @@ export class OceanSurface extends BaseInspectBroadcast {
             ]
         };
 
-        var info = new BroadcastReceivedInfo(
+        const info = new BroadcastReceivedInfo(
             new Date(),
             "NewHurricane",
             recordStringify(value),

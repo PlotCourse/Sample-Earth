@@ -86,10 +86,10 @@ export abstract class BaseInspectService extends ObservableDisconnectedMixin(Lit
     }
 
     renderMethodInspector(method: InspectMethod, index: number): TemplateResult {
-        var containerClass = `method method-style-${index % 2}`;
-        var result = this.renderResult(this.dataResultCache[method.cacheKey]);
-        var dataInputValues = this.dataInputValuesCache[method.cacheKey];
-        var setEditor = dataInputValues.length == 0
+        const containerClass = `method method-style-${index % 2}`;
+        const result = this.renderResult(this.dataResultCache[method.cacheKey]);
+        const dataInputValues = this.dataInputValuesCache[method.cacheKey];
+        const setEditor = dataInputValues.length == 0
             ? html``
             : html`
                 <set-editor
@@ -113,7 +113,7 @@ export abstract class BaseInspectService extends ObservableDisconnectedMixin(Lit
             return html``;
         }
 
-        var headerText = "Method Call Result";
+        const headerText = "Method Call Result";
         return html`
             <div class="result">
                 <inspect-text .headerText=${headerText} .json=${result}></inspect-text>
@@ -122,7 +122,7 @@ export abstract class BaseInspectService extends ObservableDisconnectedMixin(Lit
     }
 
     protected onNeedToHideFields(event: NeedToHideEditorFieldsEvent): void {
-        this.shadowRoot.querySelectorAll("set-editor").forEach((value: Element) => {
+        this.shadowRoot?.querySelectorAll("set-editor").forEach((value: Element) => {
             (value as BaseSetEditor).hideAllFieldEditors();
         });
     }

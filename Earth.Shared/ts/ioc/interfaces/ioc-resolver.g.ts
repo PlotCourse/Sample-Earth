@@ -1,5 +1,5 @@
 ﻿export interface IocResolver {
     isSingleton: boolean;
     factory?: () => object;
-    value: object;
+    value: object | null;
 }

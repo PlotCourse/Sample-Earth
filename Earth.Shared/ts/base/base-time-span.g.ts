@@ -50,14 +50,14 @@ export abstract class BaseTimeSpan {
     constructor(serialized: string) {
         if (!serialized) {
             this._days = NaN;
-            this._timeFrame = new TimeFrame(null);
+            this._timeFrame = new TimeFrame("");
         }
 
-        var dot = serialized.indexOf(".");
-        var colon = serialized.indexOf(":");
+        const dot = serialized.indexOf(".");
+        const colon = serialized.indexOf(":");
 
         if (dot > -1 && dot < colon) {
-            var daysString = serialized.substring(0, dot);
+            const daysString = serialized.substring(0, dot);
 
             if (/^[0-9|-]*$/gm.test(daysString)) {
                 this._days = parseInt(daysString);
@@ -78,13 +78,13 @@ export abstract class BaseTimeSpan {
     }
 
     static strictParseImpl<TTimespan extends BaseTimeSpan>(serialized: string, builder: (serialized: string) => TTimespan): TTimespan {
-        var ts = builder(serialized);
+        const ts = builder(serialized);
         ts.validate(serialized);
         return ts;
     }
 
     serialize(): string {
-        var tfSerialized = this._timeFrame.serialize();
+        const tfSerialized = this._timeFrame.serialize();
         return this._days != 0
             ? `${this._days}.${tfSerialized}`
             : tfSerialized;

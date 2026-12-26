@@ -38,19 +38,33 @@ export abstract class BaseUtilsImpl {
 
     toIndexSignature<TKey extends string | number, TValue>(
         from: ReadOnlyDictionary<TKey, TValue>
-    ): { [key: string | number]: TValue } {
+    ): { [key: string | number]: TValue };
+    toIndexSignature<TKey extends string | number, TValue>(
+        from: ReadOnlyDictionary<TKey, TValue> | null | undefined
+    ): { [key: string | number]: TValue } | null;
+    toIndexSignature<TKey extends string | number, TValue>(
+        from: ReadOnlyDictionary<TKey, TValue> | null | undefined
+    ): { [key: string | number]: TValue } | null {
         return this.toIndexSignatureWithMap(from, v => v);
     }
 
     toIndexSignatureWithMap<TKey extends string | number, TFromValue, TToValue>(
         from: ReadOnlyDictionary<TKey, TFromValue>,
         mapper: (val: TFromValue) => TToValue
-    ): { [key: string | number]: TToValue } {
+    ): { [key: string | number]: TToValue };
+    toIndexSignatureWithMap<TKey extends string | number, TFromValue, TToValue>(
+        from: ReadOnlyDictionary<TKey, TFromValue> | null | undefined,
+        mapper: (val: TFromValue) => TToValue
+    ): { [key: string | number]: TToValue } | null;
+    toIndexSignatureWithMap<TKey extends string | number, TFromValue, TToValue>(
+        from: ReadOnlyDictionary<TKey, TFromValue> | null | undefined,
+        mapper: (val: TFromValue) => TToValue
+    ): { [key: string | number]: TToValue } | null {
         if (!from) {
             return null;
         }
 
-        var ixSig: { [key: string | number]: TToValue } = {};
+        const ixSig: { [key: string | number]: TToValue } = {};
         from.records.forEach(element => {
             ixSig[element.key] = mapper(element.value);
         });
@@ -59,19 +73,33 @@ export abstract class BaseUtilsImpl {
 
     toReadOnlyDictionary<TKey extends string | number, TValue>(
         from: { [key: string | number]: TValue }
-    ): ReadOnlyDictionary<TKey, TValue> {
+    ): ReadOnlyDictionary<TKey, TValue>;
+    toReadOnlyDictionary<TKey extends string | number, TValue>(
+        from: { [key: string | number]: TValue } | null | undefined
+    ): ReadOnlyDictionary<TKey, TValue> | null;
+    toReadOnlyDictionary<TKey extends string | number, TValue>(
+        from: { [key: string | number]: TValue } | null | undefined
+    ): ReadOnlyDictionary<TKey, TValue> | null {
         return this.toReadOnlyDictionaryWithMap(from, v => v);
     }
 
     toReadOnlyDictionaryWithMap<TKey extends string | number, TFromValue, TToValue>(
         from: { [key: string | number]: TFromValue },
         mapper: (val: TFromValue) => TToValue
-    ): ReadOnlyDictionary<TKey, TToValue> {
+    ): ReadOnlyDictionary<TKey, TToValue>;
+    toReadOnlyDictionaryWithMap<TKey extends string | number, TFromValue, TToValue>(
+        from: { [key: string | number]: TFromValue } | null | undefined,
+        mapper: (val: TFromValue) => TToValue
+    ): ReadOnlyDictionary<TKey, TToValue> | null;
+    toReadOnlyDictionaryWithMap<TKey extends string | number, TFromValue, TToValue>(
+        from: { [key: string | number]: TFromValue } | null | undefined,
+        mapper: (val: TFromValue) => TToValue
+    ): ReadOnlyDictionary<TKey, TToValue> | null {
         if (!from) {
             return null;
         }
 
-        var records = new Array<DictionaryEntry<TKey, TToValue>>();
+        const records = new Array<DictionaryEntry<TKey, TToValue>>();
 
         for (const k in from) {
             records.push({
@@ -94,14 +122,14 @@ export abstract class BaseUtilsImpl {
     }
 
     stringKeysOf<TValue>(indexSignature: { [key: string]: TValue }): string[] {
-        var allKeys = Object.keys(indexSignature)
+        const allKeys = Object.keys(indexSignature)
             .filter(k => indexSignature[k] !== undefined);
         allKeys.sort();
         return allKeys;
     }
 
     numberKeysOf<TValue>(indexSignature: { [key: number]: TValue }): number[] {
-        var allKeys = Object.keys(indexSignature)
+        const allKeys = Object.keys(indexSignature)
             .map(k => Number(k))
             .filter(k => indexSignature[k] !== undefined);
         allKeys.sort((a,b) => a - b);

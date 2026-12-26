@@ -3,7 +3,9 @@ import * as ContractData from "../../../../../../../Earth.Ocean.Contract/ts/data
 import * as InternalData from "../../../../../data/definitions.g";
 
 export class BaseDolphinCoordinatePutMapper implements IMapRecord<ContractData.DolphinCoordinatePut, InternalData.DolphinCoordinatePut> {
-    mapRecord(from: ContractData.DolphinCoordinatePut): InternalData.DolphinCoordinatePut {
-        return from;
+    mapRecord(from: ContractData.DolphinCoordinatePut): InternalData.DolphinCoordinatePut;
+    mapRecord(from: ContractData.DolphinCoordinatePut | null | undefined): InternalData.DolphinCoordinatePut | null;
+    mapRecord(from: ContractData.DolphinCoordinatePut | null | undefined): InternalData.DolphinCoordinatePut | null {
+        return from ?? null;
     }
 }

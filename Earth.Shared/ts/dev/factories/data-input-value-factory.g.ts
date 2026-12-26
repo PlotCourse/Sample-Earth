@@ -12,8 +12,8 @@ export class DataInputValueFactory implements IDataInputValueFactory {
         dataFieldName: string,
         modifier: DataInputModifier,
         isRequired: boolean,
-        recordOrEnumName: string = "",
-        dataInputEnum: DataInputEnum = null) {
+        recordOrEnumName = "",
+        dataInputEnum: DataInputEnum | null = null) {
 
         return new DataInputValue(
             getValue,

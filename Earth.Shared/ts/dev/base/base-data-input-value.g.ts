@@ -50,7 +50,7 @@ export abstract class BaseDataInputValue extends DataInput {
 
     protected _getValue: () => any;
     protected _setValue: (value: any) => void;
-    protected _nestedData: BaseDataInputValue[] = null;
+    protected _nestedData: BaseDataInputValue[] | null = null;
     protected _allowCopyPaste = true;
 
     get value(): any {
@@ -82,7 +82,7 @@ export abstract class BaseDataInputValue extends DataInput {
                         return "?";
                     }
 
-                    var match = this.dataInputEnum.valueChoices.find(val => val.value === this.value);
+                    const match = this.dataInputEnum.valueChoices.find(val => val.value === this.value);
 
                     if (!match) {
                         return "?";
@@ -97,10 +97,10 @@ export abstract class BaseDataInputValue extends DataInput {
         }
     }
 
-    get nestedData(): BaseDataInputValue[] {
+    get nestedData(): BaseDataInputValue[] | null {
         return this._nestedData;
     }
-    set nestedData(value: BaseDataInputValue[]) {
+    set nestedData(value: BaseDataInputValue[] | null) {
         this._nestedData = value;
     }
     
@@ -118,9 +118,9 @@ export abstract class BaseDataInputValue extends DataInput {
         dataFieldName: string,
         modifier: DataInputModifier,
         isRequired: boolean,
-        recordOrEnumName: string = "",
-        dataInputEnum: DataInputEnum = null,
-        keyType: string = "") {
+        recordOrEnumName = "",
+        dataInputEnum: DataInputEnum | null = null,
+        keyType = "") {
 
         super(dataInputType, dataFieldName, modifier, isRequired, recordOrEnumName, dataInputEnum, keyType);
 
@@ -129,16 +129,18 @@ export abstract class BaseDataInputValue extends DataInput {
     }
 
     async copy(dataInputRecords: { [name: string]: DataInputRecord }): Promise<void> {
-        var obj = this.buildSerializable(dataInputRecords);
+        const obj = this.buildSerializable(dataInputRecords);
         await navigator.clipboard.writeText(JSON.stringify(obj));
     }
 
     async paste(dataInputRecords: { [name: string]: DataInputRecord }): Promise<void> {
+        let obj: any;
+
         try {
-            var json = await navigator.clipboard.readText();
-            var obj = JSON.parse(json);
+            const json = await navigator.clipboard.readText();
+            obj = JSON.parse(json);
         } catch(e) {
-            console.log(`Error pasting JSON into proxy inspector editor: ${e}`);
+            console.log(`Error pasting JSON into proxy inspector editor: ${e instanceof Error ? e.message : String(e)}`);
         }
 
         this.setFromSerializable(obj, true, dataInputRecords);
@@ -162,12 +164,12 @@ export abstract class BaseDataInputValue extends DataInput {
         entryKey: string | number,
         entryValue: any): DataInputValue {
 
-        var entryWrapper = {
+        const entryWrapper = {
             key: entryKey,
             value: entryValue
-        } as IDictionaryEntryWrapper;
+        };
 
-        var entryInput = this.dataInputValueFactory.create(
+        const entryInput = this.dataInputValueFactory.create(
             () => {
                 return entryWrapper;
             },
@@ -180,7 +182,7 @@ export abstract class BaseDataInputValue extends DataInput {
             null
         );
 
-        var keyInput = this.dataInputValueFactory.create(
+        const keyInput = this.dataInputValueFactory.create(
             () => {
                 return entryWrapper.key;
             },
@@ -201,7 +203,7 @@ export abstract class BaseDataInputValue extends DataInput {
             null
         );
 
-        var valueInput = this.dataInputValueFactory.create(
+        const valueInput = this.dataInputValueFactory.create(
             () => {
                 return entryWrapper.value;
             },
@@ -228,7 +230,7 @@ export abstract class BaseDataInputValue extends DataInput {
         withAddNew: boolean,
         dataDefaultFactories?: { [name: string]: () => any }
     ): BaseDataInputValue[] {
-        var newItem: any;
+        let newItem: any;
 
         if (this.modifier !== DataInputModifier.None && dataDefaultFactories) {
             newItem = (this.dataInputType === DataInputType.InputDataRecord)
@@ -254,7 +256,7 @@ export abstract class BaseDataInputValue extends DataInput {
                 ));
             case DataInputModifier.Array:
                 if (withAddNew) {
-                    var arr = this.value as Array<any>;
+                    const arr = this.value as any[];
                     arr.push(newItem);
                 }
 
@@ -274,8 +276,8 @@ export abstract class BaseDataInputValue extends DataInput {
                 ));
             case DataInputModifier.Dictionary:
                 if (withAddNew) {
-                    var newKey: string | number | undefined = undefined;
-                    var ix = 1;
+                    let newKey: string | number | undefined = undefined;
+                    let ix = 1;
 
                     while (newKey === undefined || this.value[newKey] !== undefined) {
                         newKey = this.keyType === "string"
@@ -287,12 +289,12 @@ export abstract class BaseDataInputValue extends DataInput {
                     this.value[newKey] = newItem;
                 }
 
-                var allEntryInputs = new Array<BaseDataInputValue>();
-                var allKeys = keysOf(this.value, this.keyType);
+                const allEntryInputs = new Array<BaseDataInputValue>();
+                const allKeys = keysOf(this.value, this.keyType);
 
                 for (const key of allKeys) {
-                    var val = this.value[key];
-                    var entryInput = this.buildDictionaryEntry(key, val);
+                    const val = this.value[key];
+                    const entryInput = this.buildDictionaryEntry(key, val);
 
                     allEntryInputs.push(entryInput);
                 }
@@ -307,12 +309,12 @@ export abstract class BaseDataInputValue extends DataInput {
                 return {};
             }
 
-            var indexSignature: { [key: string | number]: any } = {};
+            const indexSignature: { [key: string | number]: any } = {};
 
             this.initNestedData(dataInputRecords, false, false);
 
-            for (var entryInput of this._nestedData) {
-                indexSignature[entryInput.nestedData[0].value] = entryInput.nestedData[1].buildSerializable(dataInputRecords);
+            for (const entryInput of this._nestedData!) {
+                indexSignature[entryInput.nestedData![0].value] = entryInput.nestedData![1].buildSerializable(dataInputRecords);
             }
 
             return indexSignature;
@@ -322,7 +324,7 @@ export abstract class BaseDataInputValue extends DataInput {
             }
 
             this.initNestedData(dataInputRecords, false, false);
-            return this.nestedData.map(dataInputValue => {
+            return this.nestedData!.map(dataInputValue => {
                 return dataInputValue.buildSerializable(dataInputRecords);
             });
         }
@@ -350,11 +352,11 @@ export abstract class BaseDataInputValue extends DataInput {
                     return null;
                 }
 
-                var serializable = new Object() as any;
+                const serializable = new Object() as any;
 
                 this.initNestedData(dataInputRecords, false, false);
 
-                for(var field of this.nestedData) {
+                for(const field of this.nestedData!) {
                     serializable[field.dataFieldName] = field.buildSerializable(dataInputRecords);
                 }
 
@@ -368,30 +370,30 @@ export abstract class BaseDataInputValue extends DataInput {
         }
 
         if (this.modifier === DataInputModifier.Dictionary) {
-            var newKeys = keysOf(value, this.keyType);
-            var oldKeys = keysOf(this.value, this.keyType);
+            const newKeys = keysOf(value, this.keyType);
+            const oldKeys = keysOf(this.value, this.keyType);
 
-            for(var k of oldKeys) {
+            for (const k of oldKeys) {
                 if (!newKeys.find(f => f === k)) {
                     this.value[k] = undefined;
                 }
             }
 
-            for(var k of newKeys) {
-                var val = this.value[k] === undefined
+            for (const k of newKeys) {
+                const val = this.value[k] === undefined
                     ? null
                     : this.value[k];
-                var entryInput = this.buildDictionaryEntry(k, val);
-                entryInput.nestedData[1].setFromSerializable(value[k], logErrors, dataInputRecords);
+                const entryInput = this.buildDictionaryEntry(k, val);
+                entryInput.nestedData![1].setFromSerializable(value[k], logErrors, dataInputRecords);
             }
         } else if (this.modifier === DataInputModifier.Array && this.dataInputType !== DataInputType.InputUint8Array) {
             if (!Array.isArray(value)) {
                 return false;
             }
             
-            var maxIx = Math.max(this.value.length, value.length);
+            const maxIx = Math.max(this.value.length, value.length);
 
-            for(var ix = 0; ix < maxIx; ix++) {
+            for (let ix = 0; ix < maxIx; ix++) {
                 if (ix >= this.value.length) {
                     this.value.push(null);
                 }
@@ -401,9 +403,9 @@ export abstract class BaseDataInputValue extends DataInput {
                 }
             }
 
-            var nestedData = this.buildNestedInputValues(dataInputRecords, false);
+            const nestedData = this.buildNestedInputValues(dataInputRecords, false);
 
-            for (var ix = 0; ix < value.length; ix++) {
+            for (let ix = 0; ix < value.length; ix++) {
                 nestedData[ix].setFromSerializable(value[ix], logErrors, dataInputRecords);
             }
 
@@ -412,7 +414,7 @@ export abstract class BaseDataInputValue extends DataInput {
             return true;
         }
 
-        var jsTypeName = typeof value;
+        const jsTypeName = typeof value;
 
         try {
             switch (this.dataInputType) {
@@ -471,9 +473,9 @@ export abstract class BaseDataInputValue extends DataInput {
                         this.value = new Object() as any;
                     }
 
-                    var nestedData = this.buildNestedInputValues(dataInputRecords, false);
+                    const nestedData = this.buildNestedInputValues(dataInputRecords, false);
 
-                    for(var field of nestedData) {
+                    for(const field of nestedData) {
                         field.setFromSerializable(value[field.dataFieldName], logErrors, dataInputRecords);                        
                     }
                     return true;

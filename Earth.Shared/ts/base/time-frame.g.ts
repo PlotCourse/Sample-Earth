@@ -24,13 +24,13 @@ SOFTWARE.
 
 export class TimeFrame {
     static parseHns(serialized: string): number {
-        var start = serialized.indexOf('.') + 1;
+        const start = serialized.indexOf('.') + 1;
 
         if (start === 0) {
             return 0;
         }
 
-        var end = serialized.lastIndexOf('+');
+        let end = serialized.lastIndexOf('+');
 
         if (end === -1) {
             end = serialized.lastIndexOf('Z');
@@ -48,11 +48,11 @@ export class TimeFrame {
             end = start + 7;
         }
 
-        var digits = serialized.substring(start, end);
+        const digits = serialized.substring(start, end);
         return parseInt(digits.padEnd(7, "0"), 10);
     }
 
-    protected _hns: number;
+    protected _hns = 0;
 
     /**
      * hns = hundreds of nanoseconds representing a portion of 1 day.
@@ -79,16 +79,16 @@ export class TimeFrame {
             return;
         }
 
-        var parts = serialized.split(":");
-        var h = parseInt(parts[0]);
-        var m = parts.length > 0
+        let parts = serialized.split(":");
+        const h = parseInt(parts[0]);
+        const m = parts.length > 0
             ? parseInt(parts[1])
             : 0;
-        var s = 0;
-        var hns = 0;
+        let s = 0;
+        let hns = 0;
     
         if (parts.length > 2) {
-            var secondsPart = parts[2];
+            const secondsPart = parts[2];
             
             parts = parts[2].split('.');
             s = parseInt(parts[0]);
@@ -99,18 +99,18 @@ export class TimeFrame {
     }
 
     serialize(): string {
-        var hns = this._hns;
+        let hns = this._hns;
         
-        var h = `${Math.floor(hns / 36000000000)}`.padStart(2, "0");
+        const h = `${Math.floor(hns / 36000000000)}`.padStart(2, "0");
         hns %= 36000000000;
 
-        var m = `${Math.floor(hns / 600000000)}`.padStart(2, "0");
+        const m = `${Math.floor(hns / 600000000)}`.padStart(2, "0");
         hns %= 600000000;
 
-        var s = `${Math.floor(hns / 10000000)}`.padStart(2, "0");
+        const s = `${Math.floor(hns / 10000000)}`.padStart(2, "0");
         hns %= 10000000;
 
-        var hnsString = `${hns}`.padStart(7, "0");
+        const hnsString = `${hns}`.padStart(7, "0");
 
         return `${h}:${m}:${s}.${hnsString}`;
     }

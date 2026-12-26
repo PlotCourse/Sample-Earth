@@ -16,7 +16,7 @@ export abstract class BaseEarthOcean extends ObservableDisconnectedMixin(LitElem
 
     connectedCallback(): void {
         super.connectedCallback();
-        this.connectedCallbackAsync();
+        void this.connectedCallbackAsync();
     }
 
     protected async connectedCallbackAsync(): Promise<void> {
@@ -33,7 +33,7 @@ export abstract class BaseEarthOcean extends ObservableDisconnectedMixin(LitElem
         );
     }
 
-    protected handleTemperature(value: number): void {
+    protected handleTemperature(value: number | null): void {
     }
 
     protected messageNewHurricane(

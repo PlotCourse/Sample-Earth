@@ -6,7 +6,7 @@ export interface Result {
 }
 
 export interface ResultItem<T> extends Result {
-    item: T;
+    item: T | null;
 }
 
 export interface ResultSet<T> extends Result {

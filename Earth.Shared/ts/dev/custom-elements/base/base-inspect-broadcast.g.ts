@@ -83,7 +83,7 @@ export abstract class BaseInspectBroadcast extends ObservableDisconnectedMixin(L
         if (!broadcastReceivedInfoCache[messagesCacheKey]) {
             broadcastReceivedInfoCache[messagesCacheKey] = new Array<BroadcastReceivedInfo>();
         } else {
-            var cache = broadcastReceivedInfoCache[messagesCacheKey];
+            const cache = broadcastReceivedInfoCache[messagesCacheKey];
             if (cache.length > 0) {
                 this.isSelectedMessage = true;
                 this.selectedIndex = cache.length - 1;
@@ -93,7 +93,7 @@ export abstract class BaseInspectBroadcast extends ObservableDisconnectedMixin(L
         if (!broadcastReceivedInfoCache[observablesCacheKey]) {
             broadcastReceivedInfoCache[observablesCacheKey] = new Array<BroadcastReceivedInfo>();
         } else {
-            var cache = broadcastReceivedInfoCache[observablesCacheKey];
+            const cache = broadcastReceivedInfoCache[observablesCacheKey];
             if (cache.length > 0) {
                 this.isSelectedMessage = false;
                 this.selectedIndex = cache.length - 1;
@@ -108,24 +108,24 @@ export abstract class BaseInspectBroadcast extends ObservableDisconnectedMixin(L
         if (cache.length > limit) {
             cache.shift();
 
-            for (var b of cache) {
+            for (const b of cache) {
                 b.index--;
             }
         }
     }
 
     render(): TemplateResult {
-        var detail = html``;
+        let detail = html``;
 
         if (this.selectedIndex > -1) {
-            var info = this.isSelectedMessage
+            const info = this.isSelectedMessage
                 ? this.messagesCache[this.selectedIndex]
                 : this.observablesCache[this.selectedIndex];
-            var event = this.isSelectedMessage
+            const event = this.isSelectedMessage
                 ? "message received"
                 : "observable received";
 
-            var headerText = `"${info.summary}" ${event} at ${info.received}`;
+            const headerText = `"${info.summary}" ${event} at ${info.received}`;
 
             detail = html`
                 <inspect-text .headerText=${headerText} .json=${info.detail}></inspect-text>
@@ -181,20 +181,20 @@ export abstract class BaseInspectBroadcast extends ObservableDisconnectedMixin(L
     }
 
     renderNotificationOption(info: BroadcastReceivedInfo): TemplateResult {
-        var selected = (info.isMessage === this.isSelectedMessage
+        const selected = (info.isMessage === this.isSelectedMessage
             && info.index === this.selectedIndex);
 
         return html`<option .selected=${selected}>${info.summary}</option>`;
     }
 
     observablesListChange(event: Event): void {
-        var list = event.target as HTMLSelectElement;
+        const list = event.target as HTMLSelectElement;
         this.isSelectedMessage = false;
         this.selectedIndex = list.selectedIndex;
     }
 
     messagesListChange(event: Event): void {
-        var list = event.target as HTMLSelectElement;
+        const list = event.target as HTMLSelectElement;
         this.isSelectedMessage = true;
         this.selectedIndex = list.selectedIndex;
     }

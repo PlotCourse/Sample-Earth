@@ -153,10 +153,10 @@ export abstract class BaseValueEditor extends ObservableDisconnectedMixin(LitEle
     selectElement!: HTMLSelectElement;
 
     render(): TemplateResult {
-        var indentationPx = this.indentation * InspectContainerData.INDENTATION_AMOUNT_IN_PX;
-        var hasValue = !(this.data.value === null || this.data.value === undefined);
+        const indentationPx = this.indentation * InspectContainerData.INDENTATION_AMOUNT_IN_PX;
+        const hasValue = !(this.data.value === null || this.data.value === undefined);
 
-        var deleteButton = !this.data.isRequired && hasValue
+        const deleteButton = !this.data.isRequired && hasValue
             ? html`
                 <div class="visible-on-hover" @click=${this.onDeleteClick}>
                     <inspect-icon .inspectIconType=${InspectIconType.Ex} class="delete-button-icon"></inspect-icon>
@@ -164,7 +164,7 @@ export abstract class BaseValueEditor extends ObservableDisconnectedMixin(LitEle
             `
             : html``;
 
-        var editor = html`null`;
+        let editor = html`null`;
 
         if (hasValue || this.data.isRequired) {
             switch (this.data.dataInputType) {
@@ -176,7 +176,7 @@ export abstract class BaseValueEditor extends ObservableDisconnectedMixin(LitEle
                         ? html`${this.data.valueAsString}`
                         : html`
                             <select name="enumChoices" id="enumChoices" @change="${this.onSelectChange}">
-                                ${this.data.dataInputEnum.valueChoices.map(v => html`<option value="${v.value}">${v.valueName}</option>`)}
+                                ${this.data.dataInputEnum?.valueChoices.map(v => html`<option value="${v.value}">${v.valueName}</option>`)}
                             </select>
                         `
                     break;
@@ -188,7 +188,7 @@ export abstract class BaseValueEditor extends ObservableDisconnectedMixin(LitEle
             }
         }
 
-        var typeName = this.data.isRequired
+        const typeName = this.data.isRequired
             ? this.data.typeName
             : `${this.data.typeName}?`;
 
@@ -240,20 +240,20 @@ export abstract class BaseValueEditor extends ObservableDisconnectedMixin(LitEle
     }
 
     protected onInputKeyUp(event: KeyboardEvent): void {
-        var text = (event.target as HTMLInputElement).value;
-        var isValid = false;
-        var isChanged = false;
-        var oldValue = this.data.value;
+        const text = (event.target as HTMLInputElement).value;
+        let isValid = false;
+        let isChanged = false;
+        const oldValue = this.data.value;
 
         if (this.data.dataInputType === DataInputType.InputNumber) {
-            var n = Number(text);
+            const n = Number(text);
 
             if (!isNaN(n) && typeof n === "number") {
-                isValid = this.data.setFromSerializable(n, false, null);
+                isValid = this.data.setFromSerializable(n, false, {});
                 isChanged = isValid && oldValue !== n;
             }
         } else {
-            isValid = this.data.setFromSerializable(text, false, null);
+            isValid = this.data.setFromSerializable(text, false, {});
             isChanged = isValid && oldValue  !== text;
         }
 
@@ -281,7 +281,7 @@ export abstract class BaseValueEditor extends ObservableDisconnectedMixin(LitEle
 
     // this intentionally done independently of the render b/c a re-render will interfere with input being edited
     protected updateValidityCues(isValid: boolean): void {
-        var c = isValid
+        const c = isValid
             ? ""
             : "invalid";
         

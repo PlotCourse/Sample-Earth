@@ -100,6 +100,6 @@ export abstract class BaseInspectText extends LitElement {
     }
 
     protected copyClick(): void {
-        navigator.clipboard.writeText(this.json);
+        void navigator.clipboard.writeText(this.json);
     }
 }

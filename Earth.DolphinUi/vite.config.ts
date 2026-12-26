@@ -6,9 +6,9 @@ export default defineConfig(({ command }) => {
   const outDir = 'dist';
   const isProd = command === 'build';
 
-  const input: Record<string, string> = {};
+  const input: { [key: string]: string } = {};
   for (const inputPath of autoDefs.inputFilePaths) {
-    var outName = inputPath
+    let outName = inputPath
       .replace(/\.ts$/, '')
       .replace(/\.html$/, '');
 

@@ -3,7 +3,9 @@ import * as ContractData from "../../../../../../../Earth.Ocean.Contract/ts/data
 import * as InternalData from "../../../../../data/definitions.g";
 
 export class BaseHurricaneCoordinateMapper implements IMapRecord<ContractData.HurricaneCoordinate, InternalData.HurricaneCoordinate> {
-    mapRecord(from: ContractData.HurricaneCoordinate): InternalData.HurricaneCoordinate {
-        return from;
+    mapRecord(from: ContractData.HurricaneCoordinate): InternalData.HurricaneCoordinate;
+    mapRecord(from: ContractData.HurricaneCoordinate | null | undefined): InternalData.HurricaneCoordinate | null;
+    mapRecord(from: ContractData.HurricaneCoordinate | null | undefined): InternalData.HurricaneCoordinate | null {
+        return from ?? null;
     }
 }

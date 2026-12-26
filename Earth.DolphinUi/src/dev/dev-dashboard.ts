@@ -104,11 +104,13 @@ export class DevDashboard extends LitElement {
         }
     `;
 
+    private _float = false;
+
     @state()
-    protected accessor float = false;
+    protected float = false;
 
     @query("#floater")
-    private accessor floater: HTMLDivElement;
+    private floater!: HTMLDivElement;
 
     private dragging = false;
     private floatOffsetX = 0;
@@ -124,7 +126,7 @@ export class DevDashboard extends LitElement {
 
     connectedCallback(): void {
         super.connectedCallback();
-        this.connectedCallbackAsync();
+        void this.connectedCallbackAsync();
     }
 
     private async connectedCallbackAsync(): Promise<void> {
@@ -132,7 +134,7 @@ export class DevDashboard extends LitElement {
 
         document.addEventListener('mousemove', (e) => {
             if (this.dragging) {
-                var f = this.floater;
+                const f = this.floater;
                 this.lastFloaterLeft = e.clientX - this.floatOffsetX;
                 this.lastFloaterTop = e.clientY - this.floatOffsetY;
                 f.style.left = `${this.lastFloaterLeft}px`;
@@ -149,11 +151,11 @@ export class DevDashboard extends LitElement {
     }
 
     render(): TemplateResult {
-        var [floater, visibilityClass] = this.float
+        const [floater, visibilityClass] = this.float
             ? [this.renderFloater(), "container-hidden"]
             : [html``, "container-shown"];
         
-        var indexPath = '\\Earth.DolphinUi\\src\\dev\\index.ts';
+        const indexPath = '\\Earth.DolphinUi\\src\\dev\\index.ts';
 
         return html`
             ${floater}
@@ -213,20 +215,20 @@ export class DevDashboard extends LitElement {
     onDragMouseDown(e: MouseEvent): void {
         this.dragging = true;
 
-        var f = this.floater;
+        const f = this.floater;
         this.floatOffsetX = e.clientX - f.offsetLeft;
         this.floatOffsetY = e.clientY - f.offsetTop;
         document.body.style.userSelect = 'none';
     }
 
     private readDevDashCookie(): void {
-        var c = readCookie("DevDashDolphinUi");
+        const c = readCookie("DevDashDolphinUi");
 
         if (!c) {
             return;
         }
 
-        var parts = c.split("|");
+        const parts = c.split("|");
 
         if (parts.length !== 3) {
             return;
@@ -234,15 +236,15 @@ export class DevDashboard extends LitElement {
 
         this.float = parts[0] === "1";
 
-        var l = +parts[1];
+        const l = +parts[1];
         this.lastFloaterLeft = isNaN(l) ? window.innerWidth - 65 : l;
 
-        var t = +parts[2];
+        const t = +parts[2];
         this.lastFloaterTop = isNaN(t) ? 10 : t;
     }
 
     private writeDevDashCookie(): void {
-        var f = this.float ? "1" : "0";
+        const f = this.float ? "1" : "0";
         writeCookie("DevDashDolphinUi", `${f}|${this.lastFloaterLeft}|${this.lastFloaterTop}`);
     }
 }

@@ -12,5 +12,5 @@ export interface IDataInputValueFactory {
         modifier: DataInputModifier,
         isRequired: boolean,
         recordOrEnumName?: string,
-        dataInputEnum?: DataInputEnum): DataInputValue;
+        dataInputEnum?: DataInputEnum | null): DataInputValue;
 }

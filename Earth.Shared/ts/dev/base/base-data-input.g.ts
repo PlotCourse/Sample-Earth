@@ -46,7 +46,7 @@ export abstract class BaseDataInput {
     protected _modifier: DataInputModifier;
     protected _isRequired: boolean;
     protected _recordOrEnumName: string;
-    protected _dataInputEnum: DataInputEnum;
+    protected _dataInputEnum: DataInputEnum | null;
     protected _keyType: string;
 
     get id(): number {
@@ -73,7 +73,7 @@ export abstract class BaseDataInput {
         return this._recordOrEnumName;
     }
 
-    get dataInputEnum(): DataInputEnum {
+    get dataInputEnum(): DataInputEnum | null {
         return this._dataInputEnum;
     }
 
@@ -141,9 +141,9 @@ export abstract class BaseDataInput {
         dataFieldName: string,
         modifier: DataInputModifier,
         isRequired: boolean,
-        recordOrEnumName: string = "",
-        dataInputEnum: DataInputEnum = null,
-        keyType: string = "") {
+        recordOrEnumName = "",
+        dataInputEnum: DataInputEnum | null = null,
+        keyType = "") {
 
         BaseDataInput.idSeed++;
 

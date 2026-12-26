@@ -29,19 +29,19 @@ export abstract class BaseTricksService {
     }
 
     protected async contractBackflip(
-    ): Promise<ReadOnlyRecords<ContractData.DolphinCoordinate>> {
-        var jsFetchRequest = this.contractBackflipPrepareRequest(
+    ): Promise<ReadOnlyRecords<ContractData.DolphinCoordinate> | null> {
+        const jsFetchRequest = this.contractBackflipPrepareRequest(
             new Request(`${this._proxyUri}/dolphin/tricks/dolphincoordinate`, {
                 method: "GET",
                 cache: "no-store"
             }));
 
-        var response: Response;
+        let response: Response;
 
         try {
             response = await fetch(jsFetchRequest);
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.FetchError,
                 status: 0,
                 error: e,
@@ -55,7 +55,7 @@ export abstract class BaseTricksService {
         }
 
         if (!response.ok) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseNotOk,
                 status: response.status,
                 error: undefined,
@@ -69,11 +69,9 @@ export abstract class BaseTricksService {
         }
 
         try {
-            var result = await response.json();
-
-            return result as ReadOnlyRecords<ContractData.DolphinCoordinate>;
+            return await response.json() as ReadOnlyRecords<ContractData.DolphinCoordinate> | null;
         } catch (e) {
-            var event = {
+            const event = {
                 eventType: LoggableEventType.ResponseParseFailure,
                 status: 0,
                 error: e,

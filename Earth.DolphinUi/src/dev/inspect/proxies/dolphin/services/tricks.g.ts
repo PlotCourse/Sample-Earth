@@ -28,7 +28,7 @@ export class Tricks extends BaseInspectService {
         }
 
         this.allMethodsToInspect.push({
-            title: ".backflip(): Promise<Data.DolphinCoordinate[]>",
+            title: ".backflip(): Promise<Data.DolphinCoordinate[] | null>",
             cacheKey: Tricks.cacheKey.backflip,
             serviceCallMethod: () => this.backflipInspectorCall()
         });
@@ -37,11 +37,11 @@ export class Tricks extends BaseInspectService {
 
     private async backflipInspectorCall(): Promise<void> {
         try {
-            var result = await this.tricksService.backflip();
+            const result = await this.tricksService.backflip();
 
             dataResultCache[Tricks.cacheKey.backflip] = recordStringify(result);
         } catch(ex) {
-            dataResultCache[Tricks.cacheKey.backflip] = `ERROR: ${ex.message}`;
+            dataResultCache[Tricks.cacheKey.backflip] = `ERROR: ${ex instanceof Error ? ex.message : String(ex)}`;
         }
 
         this.requestUpdate();

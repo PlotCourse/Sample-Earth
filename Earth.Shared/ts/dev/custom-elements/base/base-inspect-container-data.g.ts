@@ -158,16 +158,16 @@ export abstract class BaseInspectContainerData extends InspectContainer {
     typeName = "";
 
     render(): TemplateResult {
-        var [title, expandActionIcon] = this.expanded
+        const [title, expandActionIcon] = this.expanded
             ? ["Tap/Click to Collapse Section", html`<inspect-icon .inspectIconType=${InspectIconType.CollapseHorizontal} class="collapse-icon"></inspect-icon>`]
             : ["Tap/Click to Expand Section", html`<inspect-icon .inspectIconType=${InspectIconType.ExpandHorizontal} class="expand-icon"></inspect-icon>`];
 
-        var indentationPx = (this.indentation * BaseInspectContainerData.INDENTATION_AMOUNT_IN_PX) - 11; //11 = icon width + its right margin
-        var showCopyOrPaste = this.expanded && (this.showCopyButton || this.showPasteButton);
-        var valueClasses = showCopyOrPaste
+        const indentationPx = (this.indentation * BaseInspectContainerData.INDENTATION_AMOUNT_IN_PX) - 11; //11 = icon width + its right margin
+        const showCopyOrPaste = this.expanded && (this.showCopyButton || this.showPasteButton);
+        const valueClasses = showCopyOrPaste
             ? "value"
             : "column value";
-        var valueSection = html`
+        const valueSection = html`
             <div class="${valueClasses}">
                 <div>
                     ${this.valueDesc}
@@ -176,7 +176,7 @@ export abstract class BaseInspectContainerData extends InspectContainer {
                 ${this.renderButtonIcon(InspectIconType.Ex)}
             </div>
         `;
-        var valueColumn = valueSection;
+        let valueColumn = valueSection;
 
         if (showCopyOrPaste) {
             valueColumn = html`
@@ -212,8 +212,8 @@ export abstract class BaseInspectContainerData extends InspectContainer {
     }
 
     renderButtonIcon(buttonIcon: InspectIconType): TemplateResult {
-        var show = false;
-        var iconClass: string;
+        let show = false;
+        let iconClass = "";
 
         switch (buttonIcon) {
             case InspectIconType.Plus:
@@ -240,7 +240,7 @@ export abstract class BaseInspectContainerData extends InspectContainer {
             return html``;
         }
 
-        var onClick = (event: PointerEvent) => {
+        const onClick = (event: PointerEvent) => {
             this.dispatchEvent(new InspectContainerClickEvent(buttonIcon));
             event.stopPropagation();
         };
